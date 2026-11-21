@@ -2,7 +2,7 @@
 """SSEE Lab 홈페이지 생성기 — DATA 영역을 수정한 뒤 `python build.py` 실행하면 모든 html이 갱신됩니다."""
 import os
 OUT = os.path.dirname(os.path.abspath(__file__))
-VER = '28'                       # css/js 캐시 갱신용 번호 (디자인 수정 시 올리기)
+VER = '29'                       # css/js 캐시 갱신용 번호 (디자인 수정 시 올리기)
 
 SITE_URL = ''                    # 홈페이지 주소 (예: 'https://ssee-knu.github.io') — 넣으면 sitemap.xml·robots.txt 자동 생성
 GOOGLE_VERIFY = ''               # Google Search Console 'HTML 태그' 인증값 (content="..." 안의 값만)
@@ -32,6 +32,11 @@ def me(s):
 # SCI(E) 국제학술지 — 최신순
 # role: 'lead' = 주저자(제1·교신), 'co' = 공동저자 / q, IF, jcr(백분위) 모르면 ''
 INTL = [
+ # 심사 중 논문 — status를 넣으면 IF·Q·DOI 없이 상태 칩만 표시. 게재 확정되면 status를 지우고 나머지 정보를 채우세요.
+ dict(date='2026', authors='Su-Chan Jun, Cheol-Ho Lee, Chang-Jun Bae*, Gi-Taek Chung',
+      title='Construction-stage flexural stiffness of cold-formed steel deep decks stiffened by truss girders',
+      journal='Steel and Composite Structures', publisher='Techno-Press', vol='', issue='', pages='',
+      doi='', idx='SCIE', q='', IF='', jcr='', role='lead', status=('심사 중 (수정본)', 'Under Revision')),
  dict(date='2026.09.01', authors='Chang-Jun Bae, Cheol-Ho Lee, Su-Chan Jun*, Jin-Won Kim, Ki-Taek Chung',
       title='Experimental Study of Connection and Member Behaviors in a Novel Composite Beam and Column System Developed for Top-Down Construction',
       journal='Journal of Building Engineering', publisher='Elsevier', vol='131', issue='', pages='',
@@ -317,6 +322,13 @@ def src(p):
     return s
 
 def intl_item(p, compact=False):
+    if p.get('status'):
+        pub = f' · {p["publisher"]}' if p.get('publisher') else ''
+        return (f'<li><span class="yr">{p["date"]}</span><div>'
+                f'<p class="pt">{p["title"]}</p>'
+                f'<p class="pa">{me(p["authors"])}</p>'
+                f'<p class="pv"><i>{p["journal"]}</i>{pub}</p>'
+                f'<div class="tags"><span class="tag tag-up">{L(*p["status"])}</span></div></div></li>')
     tags = [f'<span class="tag tag-idx">{p["idx"]}</span>']
     if p['q']:
         tags.append(f'<span class="tag tag-q">{p["q"]}</span>')
@@ -474,7 +486,7 @@ def conf_item(c):
     return (f'<li><span class="yr">{y}</span><div><p class="pt">{t}</p><p class="pa">{me(a)}</p>'
             f'<p class="pv"><i>{cf}</i>, {pl}</p>{UPB if up else ""}</div></li>')
 conf = ''.join(conf_item(c) for c in CONF)
-SECTIONS = [('intl', 'SCI(E) Journals', 'SCI(E) 국제학술지', len(INTL)), ('domestic', 'Domestic Journals', '국내학술지', len(DOM)),
+SECTIONS = [('intl', 'SCI(E) Journals', 'SCI(E) 국제학술지', sum(1 for p in INTL if not p.get('status'))), ('domestic', 'Domestic Journals', '국내학술지', len(DOM)),
             ('conf', 'International Conferences', '국제학술대회', len(CONF)), ('patents', 'Patents', '특허', len(PATENTS)), ('books', 'Books', '저서', len(BOOKS))]
 toc = ''.join(f'<li><a href="#{k}">{e}<span>{n}</span></a></li>' for k, e, ko, n in SECTIONS)
 publications = phead('Publications', '연구성과', 'Publications') + f'''
