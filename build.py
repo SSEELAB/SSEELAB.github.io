@@ -216,7 +216,7 @@ STUDENTS = [
  ('ug', '김지윤', 'Ji-Yoon Kim', '26.09.22', '', ''),
  ('ug', '이혜성', 'Hye-Sung Lee', '26.09.28', '', 'img/members/lee-hyesung.jpg'),
  ('ug', '이창승', 'Chang-Seung Lee', '26.11.24', '', ''),
- ('ug', '하경준', 'Kyung-Jun Ha', '26.12.22', '', ''),
+ ('ug', '하경준', 'Kyung-Jun Ha', '26.12.22', '', 'img/members/ha-kyungjun.jpg'),
 ]
 
 # ================================================================
