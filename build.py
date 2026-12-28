@@ -2,7 +2,7 @@
 """SSEE Lab 홈페이지 생성기 — DATA 영역을 수정한 뒤 `python build.py` 실행하면 모든 html이 갱신됩니다."""
 import os
 OUT = os.path.dirname(os.path.abspath(__file__))
-VER = '29'                       # css/js 캐시 갱신용 번호 (디자인 수정 시 올리기)
+VER = '30'                       # css/js 캐시 갱신용 번호 (디자인 수정 시 올리기)
 
 SITE_URL = ''                    # 홈페이지 주소 (예: 'https://ssee-knu.github.io') — 넣으면 sitemap.xml·robots.txt 자동 생성
 GOOGLE_VERIFY = ''               # Google Search Console 'HTML 태그' 인증값 (content="..." 안의 값만)
@@ -32,11 +32,11 @@ def me(s):
 # SCI(E) 국제학술지 — 최신순
 # role: 'lead' = 주저자(제1·교신), 'co' = 공동저자 / q, IF, jcr(백분위) 모르면 ''
 INTL = [
- # 심사 중 논문 — status를 넣으면 IF·Q·DOI 없이 상태 칩만 표시. 게재 확정되면 status를 지우고 나머지 정보를 채우세요.
+ # 게재 승인(Accepted)·심사 중 논문 — status를 넣으면 상태 칩이 붙습니다. 정식 게재(권호·DOI 확정)되면 status를 지우고 날짜·권호·쪽·DOI·IF를 채우세요.
  dict(date='2026', authors='Su-Chan Jun, Cheol-Ho Lee, Chang-Jun Bae*, Gi-Taek Chung',
       title='Construction-stage flexural stiffness of cold-formed steel deep decks stiffened by truss girders',
       journal='Steel and Composite Structures', publisher='Techno-Press', vol='', issue='', pages='',
-      doi='', idx='SCIE', q='', IF='', jcr='', role='lead', status=('심사 중 (수정본)', 'Under Revision')),
+      doi='', idx='SCIE', q='Q2', IF='', jcr='64.9', role='lead', status=('게재 승인', 'Accepted')),
  dict(date='2026.09.01', authors='Chang-Jun Bae, Cheol-Ho Lee, Su-Chan Jun*, Jin-Won Kim, Ki-Taek Chung',
       title='Experimental Study of Connection and Member Behaviors in a Novel Composite Beam and Column System Developed for Top-Down Construction',
       journal='Journal of Building Engineering', publisher='Elsevier', vol='131', issue='', pages='',
@@ -109,7 +109,8 @@ DOM = [
 # 국제학술대회 (year, authors, title, conference, place[, 'upcoming'])
 #  — 발표 예정이면 마지막에 'upcoming'을 붙이세요. 발표가 끝나면 지우면 됩니다.
 CONF = [
- ('2026.12', 'Chang-Jun Bae, Su-Chan Jun*, Cheol-Ho Lee', 'Seismic and Gravity-Load Performance of Novel Beam-to-Column Assemblies for Top-Down Construction', '27th Japan-Korea-Taiwan Joint Seminar on Earthquake Engineering for Building Structures (SEEBUS)', 'Tainan, Taiwan, Dec. 18–19, 2026', 'upcoming'),
+ ('2027.11', 'Su-Chan Jun, Hyeong-Jun Kim*, Dae-Kyung Kim, Jin-Young Park, Yu-Jin Song', 'Structural Behavior of Bolted End-Plate Column-to-Column Connections for H-Section Steel Modular Buildings under Combined Axial and Flexural Loading', '14th Int. Symposium on Steel Structures (ISSS 2027)', 'Sheraton Jeju Hotel, Korea, Nov. 10–13, 2027', 'upcoming'),
+ ('2026.12', 'Chang-Jun Bae, Su-Chan Jun*, Cheol-Ho Lee', 'Seismic and Gravity-Load Performance of Novel Beam-to-Column Assemblies for Top-Down Construction', '27th Japan-Korea-Taiwan Joint Seminar on Earthquake Engineering for Building Structures (SEEBUS)', 'Tainan, Taiwan, Dec. 18–19, 2026'),
  ('2025', 'Su-Chan Jun, Cheol-Ho Lee*, Chang-Jun Bae, Jin-Won Kim, Gi-Taek Chung', 'Cyclic Performance of Slim-Floor Composite Beam-Column Connections for Top-Down Construction', '13th Int. Symposium on Steel Structures &amp; 14th Pacific Steel Structures Conference', 'Jeju, Korea'),
  ('2024', 'Su-Chan Jun, Cheol-Ho Lee*, Dam-I Chung, Bong-Ho Cho', 'Experimental and Numerical Study on Seismic Response of Access Floors Based on Shake-Table Tests', '18th World Conference on Earthquake Engineering', 'Milan, Italy'),
  ('2023', 'Su-Chan Jun, Cheol-Ho Lee**, Bong-Ho Cho', 'Experimental and Numerical Seismic Performance Evaluation of Access Floors Based on Shake-Table Testing', '23rd SEEBUS', 'Taipei, Taiwan'),
@@ -158,7 +159,9 @@ PROJECTS = [
 ]
 # 소식 (최신순, 홈에는 앞의 4개)
 NEWS = [
- ('2026.12', '제27회 SEEBUS (대만 타이난, 12.18–19) 탑다운 보-기둥 접합부 발표 예정', 'Upcoming: top-down beam-to-column study at the 27th SEEBUS, Tainan (Dec. 18–19)'),
+ ('2027.11', '제14회 ISSS (제주, 2027.11.10–13) H형강 모듈러 기둥-기둥 접합부 연구 발표 예정', 'Upcoming: H-section modular column-to-column connection study at ISSS 2027, Jeju (Nov. 10–13, 2027)'),
+ ('2026.12', '트러스거더 보강 딥데크의 시공단계 휨강성 논문 <i>Steel and Composite Structures</i> 게재 승인', 'Paper on construction-stage stiffness of truss-girder deep decks accepted in <i>Steel and Composite Structures</i>'),
+ ('2026.12', '제27회 SEEBUS (대만 타이난, 12.18–19) 탑다운 보-기둥 접합부 연구 발표', 'Presented top-down beam-to-column study at the 27th SEEBUS, Tainan (Dec. 18–19)'),
  ('2026.09.08', '탑다운 합성 기둥-보 시스템 논문 <i>Journal of Building Engineering</i> 게재 (IF 8.1, JCR 상위 7%)', 'Top-down composite beam–column paper published in <i>Journal of Building Engineering</i> (IF 8.1)'),
 ]
 AREAS = [
@@ -212,6 +215,8 @@ EXP = [  # (기간, 국문, 영문) — 최신순
 STUDENTS = [
  ('ug', '김지윤', 'Ji-Yoon Kim', '26.09.22', '', ''),
  ('ug', '이혜성', 'Hye-Sung Lee', '26.09.28', '', 'img/members/lee-hyesung.jpg'),
+ ('ug', '이창승', 'Chang-Seung Lee', '26.11.24', '', ''),
+ ('ug', '하경준', 'Kyung-Jun Ha', '26.12.22', '', ''),
 ]
 
 # ================================================================
@@ -323,12 +328,19 @@ def src(p):
 
 def intl_item(p, compact=False):
     if p.get('status'):
+        st = [f'<span class="tag tag-idx">{p["idx"]}</span>']
+        if p['q']:
+            st.append(f'<span class="tag tag-q">{p["q"]}</span>')
+        if p['jcr']:
+            top = 100 - float(p['jcr'])
+            st.append(f'<span class="tag">{L(f"JCR 상위 {top:.1f}%", "JCR " + p["jcr"] + " %ile")}</span>')
+        st.append(f'<span class="tag tag-up">{L(*p["status"])}</span>')
         pub = f' · {p["publisher"]}' if p.get('publisher') else ''
         return (f'<li><span class="yr">{p["date"]}</span><div>'
                 f'<p class="pt">{p["title"]}</p>'
                 f'<p class="pa">{me(p["authors"])}</p>'
                 f'<p class="pv"><i>{p["journal"]}</i>{pub}</p>'
-                f'<div class="tags"><span class="tag tag-up">{L(*p["status"])}</span></div></div></li>')
+                f'<div class="tags">{"".join(st)}</div></div></li>')
     tags = [f'<span class="tag tag-idx">{p["idx"]}</span>']
     if p['q']:
         tags.append(f'<span class="tag tag-q">{p["q"]}</span>')
@@ -486,7 +498,7 @@ def conf_item(c):
     return (f'<li><span class="yr">{y}</span><div><p class="pt">{t}</p><p class="pa">{me(a)}</p>'
             f'<p class="pv"><i>{cf}</i>, {pl}</p>{UPB if up else ""}</div></li>')
 conf = ''.join(conf_item(c) for c in CONF)
-SECTIONS = [('intl', 'SCI(E) Journals', 'SCI(E) 국제학술지', sum(1 for p in INTL if not p.get('status'))), ('domestic', 'Domestic Journals', '국내학술지', len(DOM)),
+SECTIONS = [('intl', 'SCI(E) Journals', 'SCI(E) 국제학술지', len(INTL)), ('domestic', 'Domestic Journals', '국내학술지', len(DOM)),
             ('conf', 'International Conferences', '국제학술대회', len(CONF)), ('patents', 'Patents', '특허', len(PATENTS)), ('books', 'Books', '저서', len(BOOKS))]
 toc = ''.join(f'<li><a href="#{k}">{e}<span>{n}</span></a></li>' for k, e, ko, n in SECTIONS)
 publications = phead('Publications', '연구성과', 'Publications') + f'''
